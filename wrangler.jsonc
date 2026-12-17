@@ -1,0 +1,8 @@
+{
+  // Site estático do app Leitura comportamental, publicado no Worker "leitura-comportamental" do Cloudflare.
+  "name": "leitura-comportamental",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./public"
+  }
+}

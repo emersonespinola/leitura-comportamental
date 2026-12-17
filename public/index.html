@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<title>Leitura comportamental</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg">
+<style>
+:root{--bg:#0f1216;--pn:#181c22;--pn2:#222831;--ink:#f2f4f6;--mut:#9aa4b0;--ac:#ffd400;--crise:#ff3b4e;--agit:#ff9a1f;--calma:#3ecf8e;--interv:#4da3ff;--r:14px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-bottom:90px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(72px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:18px;margin:20px 0 8px}
+p{margin:6px 0}
+small,.mut{color:var(--mut);font-size:13px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:0 16px;background:var(--pn2);cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.45}
+select,input[type=text],input[type=number],textarea{min-height:44px;background:var(--pn2);border:1px solid #333b46;border-radius:10px;padding:8px 10px;font-size:16px;width:100%}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+header .st{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:#555}
+.dot.on{background:var(--crise);box-shadow:0 0 0 4px #ff3b4e33}
+main{max-width:1100px;margin:0 auto;padding:0 12px}
+.aba{display:none}.aba.ativa{display:block}
+.palco{position:relative;background:#000;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+.palco video,.palco canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.palco .vazio{color:var(--mut);text-align:center;padding:24px;max-width:420px}
+.selo{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.selo span{background:#000a;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.q-boa{color:var(--calma)}.q-regular{color:var(--agit)}.q-ruim{color:var(--crise)}
+.priv{position:absolute;right:10px;bottom:10px;background:#000a;padding:4px 10px;border-radius:999px;font-size:12px;z-index:2}
+.linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.cartao{background:var(--pn);border-radius:var(--r);padding:14px}
+.iniciar{width:100%;min-height:56px;font-size:18px;background:var(--ac);color:#111;margin:12px 0}
+.iniciar.parar{background:var(--crise);color:#fff}
+.rot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.rot button{min-height:64px;color:#111;font-size:14px;line-height:1.15;padding:4px;hyphens:auto;overflow-wrap:anywhere}
+.b-crise{background:var(--crise)!important;color:#fff!important}.b-agit{background:var(--agit)!important}.b-calma{background:var(--calma)!important}.b-interv{background:var(--interv)!important}
+.b-crise.ativo{animation:pulso 1s infinite alternate}
+@keyframes pulso{to{box-shadow:0 0 0 6px #ff3b4e66}}
+@media (prefers-reduced-motion:reduce){.b-crise.ativo{animation:none;outline:4px solid #fff}}
+.faixas{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.faixa{display:flex;align-items:center;gap:6px;background:var(--pn);border-radius:12px;padding:4px 4px 4px 12px}
+.faixa b{font-size:14px}.faixa select{min-height:40px;width:auto;padding:4px 8px}
+.pessoa h3{margin:0 0 8px;font-size:17px;display:flex;gap:8px;align-items:center}
+.pessoa h3 .tag{background:var(--ac);color:#111;padding:2px 8px;border-radius:8px;font-size:14px}
+.kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 10px;font-size:14px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.inc{color:var(--mut);font-style:italic}
+.barra{height:8px;background:var(--pn2);border-radius:4px;overflow:hidden;margin-top:4px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--calma),var(--agit),var(--crise));transition:width .5s}
+.feed{max-height:220px;overflow:auto;font-size:13px;font-family:ui-monospace,Menlo,monospace;background:var(--pn);border-radius:var(--r);padding:10px;white-space:pre-wrap;word-break:break-word}
+pre{overflow-x:auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#0b0d10ee;backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #222;z-index:10}
+nav button{background:none;border-radius:0;min-height:60px;color:var(--mut);font-size:14px}
+nav button.ativa{color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid #2a313b;text-align:left;vertical-align:top}
+.folha{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.folha.aberta{display:flex}
+.folha>div{background:var(--pn);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.opcoes button.sel{background:var(--ac);color:#111}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:12px 0}
+.chk input{width:24px;height:24px;flex:none;margin-top:2px}
+.aviso{background:#ff3b4e22;border:1px solid #ff3b4e55;padding:10px 12px;border-radius:10px;font-size:14px}
+.ok{background:#3ecf8e22;border:1px solid #3ecf8e55;padding:10px 12px;border-radius:10px;font-size:14px}
+#carregando{font-size:14px;color:var(--mut);margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd400"/><circle cx="32" cy="20" r="7" fill="#111"/><path d="M32 29v17M20 36l12-5 12 5M25 58l7-12 7 12" stroke="#111" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+  <h1>Leitura comportamental</h1>
+  <div class="st"><span id="relogio">parado</span><span class="dot" id="dot"></span></div>
+</header>
+
+<main>
+<!-- ================= AO VIVO ================= -->
+<section class="aba ativa" id="aba-vivo">
+  <div class="grade">
+    <div>
+      <div class="palco" id="palco">
+        <div class="vazio" id="vazio"><p><b>Câmera desligada.</b></p><p>Toque em “Iniciar sessão”. A imagem e o som são lidos no próprio aparelho e descartados na hora; só as descrições ficam salvas.</p></div>
+        <video id="video" playsinline muted></video>
+        <canvas id="cv"></canvas>
+        <div class="selo"><span id="qual">Qualidade: –</span><span id="npes">0 pessoas</span><span id="vdb">– dB</span></div>
+        <div class="priv">Nada de imagem ou som é gravado</div>
+      </div>
+      <div id="carregando"></div>
+      <button class="iniciar" id="btIniciar">Iniciar sessão</button>
+      <div class="duas">
+        <div><label for="local">Local</label><select id="local"></select></div>
+        <div><label for="atividade">Atividade agora</label><select id="atividade"></select></div>
+      </div>
+      <div class="faixas" id="faixas"></div>
+    </div>
+    <div>
+      <label for="quem">Marcar para</label>
+      <select id="quem"></select>
+      <div class="rot">
+        <button class="b-crise" id="rCrise">Crise</button>
+        <button class="b-agit" id="rAgit">Sinais de agitação</button>
+        <button class="b-calma" id="rCalma">Calma</button>
+        <button class="b-interv" id="rInterv">Interven&shy;ção</button>
+      </div>
+      <button id="rNota" style="width:100%">Anotar observação</button>
+      <div id="pessoasVivo" class="grade" style="margin-top:12px"></div>
+      <h2>Registros saindo agora</h2>
+      <div class="feed" id="feed">As descrições aparecem aqui quando a sessão começa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PESSOAS ================= -->
+<section class="aba" id="aba-pessoas">
+  <h2>Pessoas acompanhadas</h2>
+  <p class="mut">Cada pessoa recebe um código anônimo. Não use nomes. Durante a sessão, toque na faixa (F1, F2…) e escolha o código para ligar a leitura à pessoa certa.</p>
+  <div class="cartao">
+    <div class="duas">
+      <div><label for="pTipo">Tipo</label><select id="pTipo"><option>criança</option><option>adolescente</option><option>adulto</option><option>cuidador</option><option>profissional</option><option>outro</option></select></div>
+      <div><label for="pObs">Observação (opcional, sem nome)</label><input type="text" id="pObs" placeholder="ex.: 7 anos, TEA nível 2"></div>
+    </div>
+    <button id="pAdd" style="margin-top:12px;background:var(--ac);color:#111">Adicionar pessoa</button>
+  </div>
+  <table id="pLista" style="margin-top:12px"></table>
+</section>
+
+<!-- ================= DADOS ================= -->
+<section class="aba" id="aba-dados">
+  <h2>Sessões gravadas</h2>
+  <p class="mut">Tudo fica neste aparelho até você exportar. A exportação gera um arquivo JSON (completo) ou CSV (uma linha por pessoa por segundo).</p>
+  <div id="sessoes"></div>
+  <h2>Exemplo do último registro</h2>
+  <pre class="feed" id="exemplo">Nenhum registro ainda.</pre>
+  <h2>Apagar dados</h2>
+  <p class="mut">Apaga sessões, leituras, rótulos e pessoas deste aparelho. Não há como desfazer.</p>
+  <button id="apagarTudo" class="b-crise">Apagar todos os dados</button>
+</section>
+
+<!-- ================= AJUSTES ================= -->
+<section class="aba" id="aba-ajustes">
+  <h2>Ajustes</h2>
+  <div class="cartao">
+    <label for="aCam">Câmera</label>
+    <select id="aCam"><option value="environment">Traseira (filmar o ambiente)</option><option value="user">Frontal</option></select>
+    <label for="aCal">Calibração do volume (dB)</label>
+    <input type="number" id="aCal" step="1" value="90">
+    <small>O microfone do celular mede volume relativo. Para chegar perto de dB reais, compare com um medidor de som (app de decibelímetro) com alguém falando a 1 m e ajuste este número até os valores baterem.</small>
+    <div class="chk"><input type="checkbox" id="aEsq" checked><label for="aEsq" style="margin:0;color:inherit">Mostrar o esqueleto sobre a imagem (só na tela, não é gravado)</label></div>
+    <label for="aRet">Apagar automaticamente sessões com mais de</label>
+    <select id="aRet"><option value="0">nunca</option><option value="30">30 dias</option><option value="90">90 dias</option><option value="180">180 dias</option><option value="365">1 ano</option></select>
+  </div>
+  <h2>Consentimento</h2>
+  <div class="cartao" id="consInfo"></div>
+  <h2>Como os dados são lidos</h2>
+  <div class="cartao">
+    <p>Toda a análise roda neste aparelho, sem internet depois do primeiro carregamento. A cada segundo o app guarda, para cada pessoa, o estado do corpo por parte, o rosto por região, a voz (quando dá para saber quem falou), a qualidade da leitura e uma confiança de 0 a 1 em cada item. Leituras com confiança abaixo de 0,5 ficam marcadas como “incerto”. Mudanças de estado e micro-expressões (menos de meio segundo) são guardadas com o horário em milissegundos.</p>
+    <p class="mut">Versão 0.1 do app · esquema de dados v1</p>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button class="ativa" data-aba="vivo">Ao vivo</button>
+  <button data-aba="pessoas">Pessoas</button>
+  <button data-aba="dados">Dados</button>
+  <button data-aba="ajustes">Ajustes</button>
+</nav>
+
+<!-- folha de rótulo -->
+<div class="folha" id="folha"><div id="folhaC"></div></div>
+
+<!-- consentimento -->
+<div class="folha" id="cons"><div>
+  <h2 style="margin-top:0">Antes de começar</h2>
+  <p>Este app usa a câmera e o microfone para descrever posturas, movimentos, expressões e sons das pessoas na cena. <b>Nenhuma imagem e nenhum som são gravados</b>; só as descrições ficam salvas neste aparelho.</p>
+  <p class="mut">Pela LGPD, dados de crianças e de saúde são sensíveis e exigem consentimento específico dos responsáveis legais.</p>
+  <div class="chk"><input type="checkbox" id="c1"><label for="c1" style="margin:0;color:inherit">Sou o responsável legal pelas pessoas que serão filmadas, ou tenho o consentimento por escrito de cada responsável.</label></div>
+  <div class="chk"><input type="checkbox" id="c2"><label for="c2" style="margin:0;color:inherit">Vou avisar as pessoas presentes que o app está em uso.</label></div>
+  <div class="chk"><input type="checkbox" id="c3"><label for="c3" style="margin:0;color:inherit">Entendo que as leituras são estimativas e não substituem avaliação profissional.</label></div>
+  <label for="cResp">Código do responsável (opcional, sem nome)</label>
+  <input type="text" id="cResp" placeholder="ex.: R-01">
+  <button id="cOk" class="iniciar" disabled>Concordo e quero continuar</button>
+</div></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
